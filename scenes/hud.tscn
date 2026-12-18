@@ -1,0 +1,526 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icon_bolt.png" id="2_bolt_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icon_trophy.png" id="3_trophy_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sticker_star.png" id="4_star_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sticker_cheer_badge.png" id="5_cheer_tex"]
+
+[node name="MatchHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud_script")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="MainVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="CompactUtilRow" type="HBoxContainer" parent="RootMargin/MainVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="TopRow" type="HBoxContainer" parent="RootMargin/MainVBox"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="LeftSpacer" type="Control" parent="RootMargin/MainVBox/TopRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ScoreboardCenter" type="CenterContainer" parent="RootMargin/MainVBox/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ScoreHBox" type="HBoxContainer" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Team1Panel" type="PanelContainer" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Team1HBox" type="HBoxContainer" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox/Team1Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Team1Name" type="Label" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox/Team1Panel/Team1HBox"]
+layout_mode = 2
+text = "SKY KINGS"
+vertical_alignment = 1
+
+[node name="Team1Score" type="Label" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox/Team1Panel/Team1HBox"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="TimerPanel" type="PanelContainer" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox"]
+custom_minimum_size = Vector2(106, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox/TimerPanel"]
+layout_mode = 2
+text = "2:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Team2Panel" type="PanelContainer" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Team2HBox" type="HBoxContainer" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox/Team2Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Team2Score" type="Label" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox/Team2Panel/Team2HBox"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="Team2Name" type="Label" parent="RootMargin/MainVBox/TopRow/ScoreboardCenter/ScoreHBox/Team2Panel/Team2HBox"]
+layout_mode = 2
+text = "CORAL SQUAD"
+vertical_alignment = 1
+
+[node name="RightButtons" type="HBoxContainer" parent="RootMargin/MainVBox/TopRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="MuteBtn" type="Button" parent="RootMargin/MainVBox/TopRow/RightButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "SFX ON"
+
+[node name="PauseBtn" type="Button" parent="RootMargin/MainVBox/TopRow/RightButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "PAUSE"
+
+[node name="AimTimerRow" type="HFlowContainer" parent="RootMargin/MainVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+alignment = 1
+
+[node name="AimTimerPanel" type="PanelContainer" parent="RootMargin/MainVBox/AimTimerRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AimTimerHBox" type="HBoxContainer" parent="RootMargin/MainVBox/AimTimerRow/AimTimerPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BoltIcon" type="TextureRect" parent="RootMargin/MainVBox/AimTimerRow/AimTimerPanel/AimTimerHBox"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_bolt_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AimTimerLabel" type="Label" parent="RootMargin/MainVBox/AimTimerRow/AimTimerPanel/AimTimerHBox"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+text = "AIM: 6s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AimTimerBar" type="ProgressBar" parent="RootMargin/MainVBox/AimTimerRow/AimTimerPanel/AimTimerHBox"]
+custom_minimum_size = Vector2(116, 12)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="RivalMagicPill" type="PanelContainer" parent="RootMargin/MainVBox/AimTimerRow"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RivalMagicHBox" type="HBoxContainer" parent="RootMargin/MainVBox/AimTimerRow/RivalMagicPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="RivalMagicIcon" type="TextureRect" parent="RootMargin/MainVBox/AimTimerRow/RivalMagicPill/RivalMagicHBox"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RivalMagicLabel" type="Label" parent="RootMargin/MainVBox/AimTimerRow/RivalMagicPill/RivalMagicHBox"]
+layout_mode = 2
+text = "RIVAL: GOAL SHIELD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MiddleSpacer" type="Control" parent="RootMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BottomMagicRow" type="CenterContainer" parent="RootMargin/MainVBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MagicVBox" type="VBoxContainer" parent="RootMargin/MainVBox/BottomMagicRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="MagicTooltipPill" type="PanelContainer" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="MagicTooltipLabel" type="Label" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicTooltipPill"]
+layout_mode = 2
+text = "Supercharges ball strike power!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActiveMagicPill" type="PanelContainer" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="ActiveMagicHBox" type="HBoxContainer" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/ActiveMagicPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ActiveMagicIcon" type="TextureRect" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/ActiveMagicPill/ActiveMagicHBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActiveMagicLabel" type="Label" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/ActiveMagicPill/ActiveMagicHBox"]
+layout_mode = 2
+text = "★ POWER SURGE ARMED!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MagicBarHBox" type="BoxContainer" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="MagicSlotsGrid" type="GridContainer" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="MagicSlot0" type="Button" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicBarHBox/MagicSlotsGrid"]
+custom_minimum_size = Vector2(156, 52)
+layout_mode = 2
+focus_mode = 0
+text = "[1] EMPTY"
+
+[node name="MagicSlot1" type="Button" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicBarHBox/MagicSlotsGrid"]
+custom_minimum_size = Vector2(156, 52)
+layout_mode = 2
+focus_mode = 0
+text = "[2] EMPTY"
+
+[node name="MagicSlot2" type="Button" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicBarHBox/MagicSlotsGrid"]
+custom_minimum_size = Vector2(156, 52)
+layout_mode = 2
+focus_mode = 0
+text = "[3] EMPTY"
+
+[node name="MagicSlot3" type="Button" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicBarHBox/MagicSlotsGrid"]
+custom_minimum_size = Vector2(156, 52)
+layout_mode = 2
+focus_mode = 0
+text = "[4] EMPTY"
+
+[node name="MagicCountPill" type="PanelContainer" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="MagicCountLabel" type="Label" parent="RootMargin/MainVBox/BottomMagicRow/MagicVBox/MagicBarHBox/MagicCountPill"]
+layout_mode = 2
+text = "0/4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoalFlash" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.92, 0.65, 0.0)
+
+[node name="BannerCenter" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BannerPanel" type="PanelContainer" parent="BannerCenter"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BannerVBox" type="VBoxContainer" parent="BannerCenter/BannerPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BannerTitle" type="Label" parent="BannerCenter/BannerPanel/BannerVBox"]
+layout_mode = 2
+text = "GOAL!!"
+horizontal_alignment = 1
+
+[node name="BannerSub" type="Label" parent="BannerCenter/BannerPanel/BannerVBox"]
+layout_mode = 2
+text = "SKY KINGS SCORE!"
+horizontal_alignment = 1
+
+[node name="BannerScore" type="Label" parent="BannerCenter/BannerPanel/BannerVBox"]
+visible = false
+layout_mode = 2
+text = "1 - 0"
+horizontal_alignment = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.04, 0.12, 0.72)
+
+[node name="PauseCenter" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseCard" type="PanelContainer" parent="PauseOverlay/PauseCenter"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="PauseVBox" type="VBoxContainer" parent="PauseOverlay/PauseCenter/PauseCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+layout_mode = 2
+text = "MATCH PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+layout_mode = 2
+text = "RESUME MATCH"
+
+[node name="RestartBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+layout_mode = 2
+text = "RESTART MATCH"
+
+[node name="QuitBtn" type="Button" parent="PauseOverlay/PauseCenter/PauseCard/PauseVBox"]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="EndOverlay" type="ColorRect" parent="."]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.04, 0.12, 0.78)
+
+[node name="EndCenter" type="CenterContainer" parent="EndOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndCard" type="PanelContainer" parent="EndOverlay/EndCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="EndVBox" type="VBoxContainer" parent="EndOverlay/EndCenter/EndCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="StickerStage" type="Control" parent="EndOverlay/EndCenter/EndCard/EndVBox"]
+custom_minimum_size = Vector2(440, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="StickerFxLayer" type="Control" parent="EndOverlay/EndCenter/EndCard/EndVBox/StickerStage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StickerMiniLeft" type="TextureRect" parent="EndOverlay/EndCenter/EndCard/EndVBox/StickerStage"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 62.0
+offset_bottom = 56.0
+pivot_offset = Vector2(22, 22)
+mouse_filter = 2
+texture = ExtResource("4_star_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StickerMiniRight" type="TextureRect" parent="EndOverlay/EndCenter/EndCard/EndVBox/StickerStage"]
+layout_mode = 0
+offset_left = 378.0
+offset_top = 12.0
+offset_right = 422.0
+offset_bottom = 56.0
+pivot_offset = Vector2(22, 22)
+mouse_filter = 2
+texture = ExtResource("4_star_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StickerLeft" type="TextureRect" parent="EndOverlay/EndCenter/EndCard/EndVBox/StickerStage"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 34.0
+offset_right = 144.0
+offset_bottom = 110.0
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+texture = ExtResource("5_cheer_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StickerRight" type="TextureRect" parent="EndOverlay/EndCenter/EndCard/EndVBox/StickerStage"]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 34.0
+offset_right = 372.0
+offset_bottom = 110.0
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+texture = ExtResource("4_star_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StickerHero" type="TextureRect" parent="EndOverlay/EndCenter/EndCard/EndVBox/StickerStage"]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 12.0
+offset_right = 274.0
+offset_bottom = 120.0
+pivot_offset = Vector2(54, 54)
+mouse_filter = 2
+texture = ExtResource("3_trophy_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OutcomeBadgePanel" type="PanelContainer" parent="EndOverlay/EndCenter/EndCard/EndVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="EndOutcomeBadge" type="Label" parent="EndOverlay/EndCenter/EndCard/EndVBox/OutcomeBadgePanel"]
+layout_mode = 2
+text = "★ CHAMPIONS ★"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndTitle" type="Label" parent="EndOverlay/EndCenter/EndCard/EndVBox"]
+layout_mode = 2
+text = "VICTORY!"
+horizontal_alignment = 1
+
+[node name="ScoreWell" type="PanelContainer" parent="EndOverlay/EndCenter/EndCard/EndVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="EndScore" type="Label" parent="EndOverlay/EndCenter/EndCard/EndVBox/ScoreWell"]
+layout_mode = 2
+text = "SKY KINGS  3 - 1  CORAL SQUAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndStats" type="Label" parent="EndOverlay/EndCenter/EndCard/EndVBox"]
+layout_mode = 2
+text = "Team Goals: 2   |   Big Hits: 4"
+horizontal_alignment = 1
+
+[node name="EndBtnRow" type="HBoxContainer" parent="EndOverlay/EndCenter/EndCard/EndVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RematchBtn" type="Button" parent="EndOverlay/EndCenter/EndCard/EndVBox/EndBtnRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "REMATCH"
+
+[node name="EndMenuBtn" type="Button" parent="EndOverlay/EndCenter/EndCard/EndVBox/EndBtnRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "MAIN MENU"

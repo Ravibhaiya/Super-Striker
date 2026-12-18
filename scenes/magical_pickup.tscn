@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magical_pickup.gd" id="1_pickup_script"]
+
+[node name="MagicalPickup" type="Node3D" groups=["pf_entity"]]
+script = ExtResource("1_pickup_script")

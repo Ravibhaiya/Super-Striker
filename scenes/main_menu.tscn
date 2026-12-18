@@ -1,0 +1,323 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icon_trophy.png" id="2_trophy"]
+
+[node name="MainMenu" type="Control" groups=["pf_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu_script")
+
+[node name="Pitch3DContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="PitchViewport" type="SubViewport" parent="Pitch3DContainer"]
+own_world_3d = true
+handle_input_locally = false
+scaling_3d_scale = 0.9
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="BgScrim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.99, 0.96, 0.03)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="MainVBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="HeaderRow" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TrophyLeft" type="TextureRect" parent="SafeMargin/MainVBox/HeaderRow"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleVBox" type="VBoxContainer" parent="SafeMargin/MainVBox/HeaderRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/MainVBox/HeaderRow/TitleVBox"]
+layout_mode = 2
+text = "SUPER STRIKER"
+horizontal_alignment = 1
+
+[node name="SubtitlePill" type="PanelContainer" parent="SafeMargin/MainVBox/HeaderRow/TitleVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="SubtitleLabel" type="Label" parent="SafeMargin/MainVBox/HeaderRow/TitleVBox/SubtitlePill"]
+layout_mode = 2
+text = "4v4 CLAY SLINGSHOT FOOTBALL"
+horizontal_alignment = 1
+
+[node name="MenuCenter" type="CenterContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+
+[node name="MenuCard" type="PanelContainer" parent="SafeMargin/MainVBox/MenuCenter"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="MenuVBox" type="VBoxContainer" parent="SafeMargin/MainVBox/MenuCenter/MenuCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PlayBtn" type="Button" parent="SafeMargin/MainVBox/MenuCenter/MenuCard/MenuVBox"]
+layout_mode = 2
+focus_mode = 0
+text = "PLAY"
+
+[node name="SettingsBtn" type="Button" parent="SafeMargin/MainVBox/MenuCenter/MenuCard/MenuVBox"]
+layout_mode = 2
+focus_mode = 0
+text = "SETTINGS"
+
+[node name="HelpBtn" type="Button" parent="SafeMargin/MainVBox/MenuCenter/MenuCard/MenuVBox"]
+layout_mode = 2
+focus_mode = 0
+text = "HELP"
+
+[node name="SummaryLabel" type="Label" parent="SafeMargin/MainVBox/MenuCenter/MenuCard/MenuVBox"]
+layout_mode = 2
+text = "SKY KINGS vs CORAL SQUAD
+Match: 2:00"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SettingsOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24, 0.19, 0.16, 0.48)
+
+[node name="SettingsCenter" type="CenterContainer" parent="SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsCard" type="PanelContainer" parent="SettingsOverlay/SettingsCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SettingsTitle" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox"]
+layout_mode = 2
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="TeamsSection" type="VBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TeamsHeader" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection"]
+layout_mode = 2
+text = "TEAM NAMES"
+
+[node name="TeamsRow" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PlayerTeamCol" type="VBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection/TeamsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="PlayerTeamLabel" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection/TeamsRow/PlayerTeamCol"]
+layout_mode = 2
+text = "YOUR TEAM"
+
+[node name="PlayerTeamInput" type="LineEdit" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection/TeamsRow/PlayerTeamCol"]
+layout_mode = 2
+text = "SKY KINGS"
+placeholder_text = "SKY KINGS"
+max_length = 15
+select_all_on_focus = true
+
+[node name="RivalTeamCol" type="VBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection/TeamsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="RivalTeamLabel" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection/TeamsRow/RivalTeamCol"]
+layout_mode = 2
+text = "RIVAL TEAM"
+
+[node name="RivalTeamInput" type="LineEdit" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/TeamsSection/TeamsRow/RivalTeamCol"]
+layout_mode = 2
+text = "CORAL SQUAD"
+placeholder_text = "CORAL SQUAD"
+max_length = 15
+select_all_on_focus = true
+
+[node name="DurSection" type="VBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DurHeader" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/DurSection"]
+layout_mode = 2
+text = "MATCH LENGTH"
+
+[node name="DurRow" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/DurSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Dur0" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/DurSection/DurRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "1:30"
+
+[node name="Dur1" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/DurSection/DurRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "2:00"
+
+[node name="Dur2" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox/DurSection/DurRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "3:00"
+
+[node name="SettingsCloseBtn" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/SettingsVBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "DONE"
+
+[node name="HelpOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24, 0.19, 0.16, 0.48)
+
+[node name="HelpCenter" type="CenterContainer" parent="HelpOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HelpCard" type="PanelContainer" parent="HelpOverlay/HelpCenter"]
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+
+[node name="HelpVBox" type="VBoxContainer" parent="HelpOverlay/HelpCenter/HelpCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HelpTitle" type="Label" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox"]
+layout_mode = 2
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="HelpScroll" type="ScrollContainer" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="HelpWell" type="PanelContainer" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HelpWellVBox" type="VBoxContainer" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="ControlsHeader" type="Label" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell/HelpWellVBox"]
+layout_mode = 2
+text = "SLINGSHOT CONTROLS"
+
+[node name="ControlsBody" type="Label" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell/HelpWellVBox"]
+layout_mode = 2
+text = "• Click and drag back on any of your 4 blue players to aim — drag further for a stronger kick, or keep it short for a gentle pass.
+• Right-click a player (or drag back to centre) to cancel. Launch when the 6s timer ends or press Space."
+autowrap_mode = 3
+
+[node name="MagicHeader" type="Label" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell/HelpWellVBox"]
+layout_mode = 2
+text = "MAGICAL ITEMS"
+
+[node name="MagicIntro" type="Label" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell/HelpWellVBox"]
+layout_mode = 2
+text = "• Glowing pickups spawn on the pitch — touch one to collect it (hold up to 4 at a time).
+• Activate 1 item per turn during the 6s planning phase via the bottom HUD slots or keys 1–4 / E."
+autowrap_mode = 3
+
+[node name="MagicItemsGrid" type="GridContainer" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell/HelpWellVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="RulesHeader" type="Label" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell/HelpWellVBox"]
+layout_mode = 2
+text = "MATCH RULES"
+
+[node name="RulesBody" type="Label" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox/HelpScroll/HelpWell/HelpWellVBox"]
+layout_mode = 2
+text = "• Any teammate you don't manually aim is controlled by smart AI.
+• Score in the right-hand goal and stop CORAL SQUAD scoring in yours. Level at full time? Golden Goal!"
+autowrap_mode = 3
+
+[node name="HelpCloseBtn" type="Button" parent="HelpOverlay/HelpCenter/HelpCard/HelpVBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "GOT IT!"

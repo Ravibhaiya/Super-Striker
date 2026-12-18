@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/athlete.gd" id="1_athlete_script"]
+
+[node name="Athlete" type="Node3D" groups=["pf_entity"]]
+script = ExtResource("1_athlete_script")
